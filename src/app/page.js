@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import EbookCard from "@/components/EbookCard";
+import topWriters from "@/data/topWriters.json";
 import { getEbooks } from "@/lib/api/ebooks";
 
 const genres = ["Fiction", "Mystery", "Romance", "Sci-Fi", "Fantasy", "Horror"];
@@ -26,6 +27,32 @@ export default async function Home() {
           ))}
         </div>
       )}
+
+      <h2 className="mb-4 mt-12 font-serif text-2xl font-bold">
+        Top Writers
+      </h2>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+        {topWriters.map((writer) => (
+          <div
+            key={writer.id}
+            className="flex items-center gap-4 rounded-xl border p-5"
+          >
+            <img
+              src={writer.avatar}
+              alt={writer.name}
+              className="h-16 w-16 rounded-full object-cover"
+            />
+
+            <div>
+              <h3 className="font-semibold">{writer.name}</h3>
+              <p className="text-sm text-gray-500">
+                {writer.totalSales.toLocaleString()} sales
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
 
       <h2 className="mb-4 mt-12 font-serif text-2xl font-bold">
         Ebook Genres

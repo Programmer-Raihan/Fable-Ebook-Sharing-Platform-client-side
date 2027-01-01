@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Sarah Mitchell",
+    "avatar": "https://i.pravatar.cc/160?img=47",
+    "totalSales": 1250
+  },
+  {
+    "id": 2,
+    "name": "James Anderson",
+    "avatar": "https://i.pravatar.cc/160?img=12",
+    "totalSales": 980
+  },
+  {
+    "id": 3,
+    "name": "Emily Carter",
+    "avatar": "https://i.pravatar.cc/160?img=44",
+    "totalSales": 760
+  }
+]
