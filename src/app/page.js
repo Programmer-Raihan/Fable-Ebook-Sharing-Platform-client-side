@@ -32,7 +32,12 @@ export default async function Home() {
           ) : (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {books.slice(0, 6).map((book, i) => (
-                <EbookCard key={book._id} book={book} index={i} />
+                <EbookCard
+                  key={book._id}
+                  book={book}
+                  index={i}
+                  variant="home"
+                />
               ))}
             </div>
           )}

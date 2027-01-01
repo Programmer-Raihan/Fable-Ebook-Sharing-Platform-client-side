@@ -41,7 +41,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-[#1d2142] text-white shadow-lg">
       <nav className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Link href="/" className="font-serif text-2xl font-bold">
-          Fable<span className="text-amber-300">.</span>
+          Fable<span className="text-amber-300"></span>
         </Link>
 
         <Button

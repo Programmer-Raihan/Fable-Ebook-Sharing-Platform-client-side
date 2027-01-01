@@ -9,8 +9,8 @@ import { Button } from "@heroui/react";
 const slides = [
     {
         tag: "A world of stories awaits",
-        title: "Discover & Read",
-        highlight: "Original Ebooks",
+        title: "Discover Amazing",
+        highlight: "Original Ebook Stories",
         description: "Find your next favourite story among books written by creative minds.",
         colors: "from-[#17152f] to-[#494080]",
         books: [
@@ -21,7 +21,7 @@ const slides = [
     },
     {
         tag: "Explore a world of imagination",
-        title: "Discover New",
+        title: "Explore Wonderful",
         highlight: "Worlds & Stories",
         description: "Explore captivating ebooks, discover talented writers, and find stories that inspire your imagination.",
         colors: "from-[#101e35] to-[#315b79]",
@@ -33,8 +33,8 @@ const slides = [
     },
     {
         tag: "For the love of reading",
-        title: "Every Book",
-        highlight: "Opens a New World",
+        title: "Experience Endless",
+        highlight: "Worlds of Imagination",
         description: "Explore meaningful stories, discover talented writers, and enjoy reading your way.",
         colors: "from-[#302044] to-[#754b72]",
         books: [
@@ -78,14 +78,16 @@ export default function Hero() {
                             {slide.tag}
                         </span>
 
-                        <h1 className="mt-6 max-w-xl font-serif text-4xl font-bold leading-tight sm:text-5xl md:text-5xl lg:text-6xl">
-                            {slide.title}
-                            <span className="mt-2 block text-violet-300">{slide.highlight}</span>
-                        </h1>
+                        <h1 className="mt-6 h-[144px] w-full max-w-xl overflow-hidden font-serif text-4xl font-bold leading-tight sm:h-[160px] sm:text-5xl md:h-[160px] lg:text-6xl">
+    {slide.title}
+    <span className="mt-2 block text-violet-300">
+        {slide.highlight}
+    </span>
+</h1>
 
-                        <p className="mt-5 max-w-md leading-7 text-white/70">
-                            {slide.description}
-                        </p>
+                        <p className="mt-5 min-h-[56px] max-w-md leading-7 text-white/70">
+    {slide.description}
+</p>
 
                         <Button
                             size="lg"
