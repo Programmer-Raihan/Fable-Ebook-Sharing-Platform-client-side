@@ -1,22 +1,23 @@
+
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button, Input } from "@heroui/react";
 import { authClient } from "@/lib/auth-client";
 
-const roles = [
-  ["user", "Reader"],
-  ["writer", "Writer"],
-  ["admin", "Admin"],
-];
-
-export default function Login() {
+function LoginForm() {
   const router = useRouter();
-  const [role, setRole] = useState("user");
+  const searchParams = useSearchParams();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const redirect = searchParams.get("redirect");
+  const destination =
+    redirect?.startsWith("/browse/") && !redirect.startsWith("//")
+      ? redirect
+      : "/";
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -24,28 +25,18 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const formData = new FormData(e.currentTarget);
+      const { email, password } = Object.fromEntries(
+        new FormData(e.currentTarget)
+      );
 
-      const result = await authClient.signIn.email({
-        email: formData.get("email"),
-        password: formData.get("password"),
-      });
+      const { error } = await authClient.signIn.email({ email, password });
 
-      if (result.error) {
-        setError(result.error.message);
+      if (error) {
+        setError(error.message);
         return;
       }
 
-      const session = await authClient.getSession();
-      const actualRole = session.data?.user?.role;
-
-      if (actualRole !== role) {
-        await authClient.signOut();
-        setError("Selected role does not match your account.");
-        return;
-      }
-
-      router.replace("/");
+      router.replace(destination);
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -56,40 +47,13 @@ export default function Login() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto flex max-w-sm flex-col gap-5 rounded-2xl border p-6 shadow-sm"
+      className="mx-auto flex w-full max-w-sm flex-col gap-5 rounded-2xl border p-6 shadow-sm"
     >
       <div className="text-center">
         <h1 className="font-serif text-3xl font-bold">Welcome Back</h1>
         <p className="mt-2 text-sm text-default-500">
-          Login to your Fable account
+          Login to your Fable account.
         </p>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <p className="text-sm font-medium">Login as</p>
-
-        <div className="grid grid-cols-3 gap-2">
-          {roles.map(([value, label]) => (
-            <label
-              key={value}
-              className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border p-3 text-xs transition sm:text-sm ${
-                role === value
-                  ? "border-indigo-500 bg-indigo-50 font-semibold text-indigo-700"
-                  : "border-default-200 hover:bg-default-100"
-              }`}
-            >
-              <input
-                type="radio"
-                name="role"
-                value={value}
-                checked={role === value}
-                onChange={() => setRole(value)}
-                className="accent-indigo-600"
-              />
-              {label}
-            </label>
-          ))}
-        </div>
       </div>
 
       <Input
@@ -118,31 +82,23 @@ export default function Login() {
         {loading ? "Logging in..." : "Login"}
       </Button>
 
-      <div className="text-center text-xs text-default-400">OR</div>
-
-      <Button
-        type="button"
-        variant="bordered"
-        className="w-full"
-        onPress={() =>
-          authClient.signIn.social({
-            provider: "google",
-            callbackURL: "/role",
-          })
-        }
-      >
-        Continue with Google
-      </Button>
-
       <p className="text-center text-sm text-default-500">
         New here?{" "}
         <Link
-          href="/register"
+          href={`/register${redirect ? `?redirect=${encodeURIComponent(redirect)}` : ""}`}
           className="font-semibold text-indigo-600"
         >
           Create an account
         </Link>
       </p>
     </form>
+  );
+}
+
+export default function Login() {
+  return (
+    <Suspense fallback={<p className="text-center">Loading...</p>}>
+      <LoginForm />
+    </Suspense>
   );
 }

@@ -2,13 +2,25 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, Chip, Button } from "@heroui/react";
-import { useState } from "react";
+import { authClient } from "@/lib/auth-client";
 
 export default function EbookCard({ book, index = 0, variant = "browse" }) {
   const [imageError, setImageError] = useState(false);
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
   const home = variant === "home";
+
+  function handleViewDetails() {
+    const url = `/browse/${book._id}`;
+
+    router.push(
+      session ? url : `/login?redirect=${encodeURIComponent(url)}`
+    );
+  }
 
   return (
     <motion.div
@@ -61,8 +73,8 @@ export default function EbookCard({ book, index = 0, variant = "browse" }) {
 
         <Card.Footer>
           <Button
-            as={Link}
-            href={`/browse/${book._id}`}
+            onPress={handleViewDetails}
+            isDisabled={isPending}
             className="w-full bg-indigo-600 font-semibold text-white"
           >
             {home ? "View Book" : "View Details"}
